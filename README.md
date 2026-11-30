@@ -34,6 +34,8 @@ Open `http://127.0.0.1:8765/`. Check desktop and narrow mobile widths, keyboard 
 
 ## Publish
 
+Whenever `style.css` changes, update its `?v=` version in `index.html` in the same commit so returning visitors fetch the new stylesheet. GitHub Pages caches CSS; reusing the URL can temporarily hide changes such as the LEAN resource button's weight-300 text.
+
 GitHub Pages is configured to deploy from the root of the `master` branch. The existing publishing configuration and Google site-verification file remain in place. Once the reviewed changes are committed locally, publish with:
 
 ```sh
