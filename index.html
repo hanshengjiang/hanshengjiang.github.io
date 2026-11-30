@@ -68,14 +68,15 @@
      I am Hansheng, an Assistant Professor of <a href="https://www.rotman.utoronto.ca/facultyandresearch/academicareas/operationsmanagement" target="_blank" rel="noopener noreferrer">Operations Management and Statistics</a> at the Joseph L. Rotman School of Management, University of Toronto. I am also a faculty affiliate at the <a href="https://schoolofcities.utoronto.ca/" target="_blank" rel="noopener noreferrer">School of Cities</a> and a member of the <a href="https://datasciences.utoronto.ca/" target="_blank" rel="noopener noreferrer">Data Sciences Institute</a>.
      </p>
 <p class="lead">
-      My research develops methods and insights for AI-powered and data-driven decision-making under uncertainty. A recurring theme in my work is translating data and predictions into reliable operational decisions while accounting for incomplete information, dynamic environments, and human preferences.
+      My research develops methods and insights for AI-enabled and data-driven decision-making under uncertainty. A recurring theme in my work is translating data and predictions into reliable operational decisions while accounting for incomplete information, dynamic environments, and human preferences.
     </p>
 <p class="lead">
-      I am especially motivated by the potential to make real-world systems more efficient, resilient, and sustainable, with a focus on how technology is reshaping supply chains, logistics, mobility, retailing, and pricing, as well as emerging opportunities for AI to improve how operations are designed and managed.
+      I am especially motivated by making real-world systems more efficient, resilient, sustainable, and socially responsible. My work spans supply chains, logistics, mobility, retailing, and pricing, with a growing focus on how AI is reshaping operations.
     </p>
+
 <p class="lead">
-        Before joining the University of Toronto, I received my Ph.D. in Industrial Engineering and Operations Research (Ph.D. minor in Statistics) from the University of California, Berkeley, advised by <a href="https://zj-maxshen.github.io/" target="_blank" rel="noopener noreferrer"> Max Shen</a> and <a href="https://www.stat.berkeley.edu/~aditya/index.html" target="_blank" rel="noopener noreferrer">Aditya Guntuboyina</a>.
-         Prior to Berkeley, I received my B.S. in Mathematics from USTC.
+        I received my Ph.D. in Industrial Engineering and Operations Research with a Ph.D. minor in Statistics from the University of California, Berkeley, advised by <a href="https://zj-maxshen.github.io/" target="_blank" rel="noopener noreferrer"> Max Shen</a> and <a href="https://www.stat.berkeley.edu/~aditya/index.html" target="_blank" rel="noopener noreferrer">Aditya Guntuboyina</a>.
+         Prior to Berkeley, I received my B.S. in Mathematics from University of Science and Technology of China.
     </p>
 
       <p class="lead" id="contact">If you have shared interests, please feel free to <a href="mailto:hansheng.jiang@rotman.utoronto.ca">reach out</a>!</p></div>
@@ -327,8 +328,8 @@
 <p class="paper-authors">Lingjie Zhao<sup title="Student or postdoc co-author">†</sup>, Hansheng Jiang, <a href="https://wei-qi-home.github.io/" target="_blank" rel="noopener noreferrer">Wei Qi</a></p>
 
 <ul class="paper-notes" role="list">
-<li class="paper-note">Extended abstract accepted to <a href="https://calibration-workshop.github.io/" target="_blank" rel="noopener noreferrer">Calibration for Modern AI Workshop, AISTATS 2026</a></li>
-<li class="paper-note">Extended abstract accepted to <a href="https://mlxor-2026.github.io/" target="_blank" rel="noopener noreferrer">ML×OR Workshop, NeurIPS 2026</a></li>
+<li class="paper-note">Preliminary version accepted to the <a href="https://calibration-workshop.github.io/" target="_blank" rel="noopener noreferrer">AISTATS 2026 Workshop — Towards Trustworthy Predictions: Calibration for Modern AI</a></li>
+<li class="paper-note">Preliminary version accepted to the <a href="https://mlxor-2026.github.io/" target="_blank" rel="noopener noreferrer">NeurIPS 2026 Workshop on Machine Learning and Operations Research (ML×OR)</a></li>
 </ul>
 <div class="paper-tools"><details class="paper-abstract" id="cro_crs"><summary>Abstract<span class="visually-hidden">: Conformal Robustness in Prediction-Driven Decision-Making</span></summary><div class="abstract-text">Modern decision-making processes are increasingly driven by highly complex predictors that leverage rich contextual information, but the forecasted quantities alone do not provide the error scale needed to compare and control downstream decision risk. We develop a conformal calibration interface that converts any context-specific point predictor into a score-based robustness representation. Given a conformal score, empirical score quantiles define coverage-calibrated uncertainty sets for Conformal Robust Optimization (ConfRO), while the same score normalizes target violations in Conformal Robust Satisficing (ConfRS). Thus, the conformal score serves as a common robustness scale: uncertainty geometry for reliability-driven decisions and fragility for aspiration-driven decisions are expressed on the same data-calibrated prediction-error scale. We establish finite-sample marginal coverage guarantees for the induced uncertainty sets, decision-efficiency bounds that expose the roles of prediction accuracy and score design, and empirical tail-risk certificates for satisficing decisions. For objective-uncertainty problems satisfying convexity and strong duality, we show that ConfRO and ConfRS are two parameterizations of the same score-calibrated decision frontier, yielding a data-driven mapping between reliability levels and aspiration targets. Synthetic experiments validate the theoretical guarantees and illustrate the reliability-target tradeoff. A large-scale e-grocery perishable-inventory case study further shows that the framework improves reliability and cost performance relative to predict-then-optimize, context-agnostic robust optimization, and neighbor-based baselines, while generating practical guidance on score geometry and calibration.</div></details><a class="paper-resource btn-arxiv" href="https://arxiv.org/abs/2609.23170" target="_blank" rel="noopener noreferrer">arXiv</a><a class="paper-resource btn-slides" href="files/slides/Conforml-slides.pdf" target="_blank" rel="noopener noreferrer">Slides</a><a class="paper-resource btn-data" href="https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K/tree/main" target="_blank" rel="noopener noreferrer">Data</a><a class="paper-resource btn-pdf" href="files/papers/conformal-robustness.pdf" target="_blank" rel="noopener noreferrer">PDF</a></div>
 
@@ -363,7 +364,7 @@
       </a></h4>
 <p class="paper-authors">Hansheng Jiang</p>
 
-<div class="paper-tools"><details class="paper-abstract" id="reweighted_npmle"><summary>Abstract<span class="visually-hidden">: Polylogarithmic Sparsity of Randomly Reweighted NPMLEs for Gaussian Mixtures</span></summary><div class="abstract-text">The nonparametric maximum likelihood estimator (NPMLE) of a Gaussian location mixture maximizes the likelihood over the infinite-dimensional space of mixing distributions. The maximizing mixing distribution can be nonunique, and the classical bound on its number of atoms grows linearly with the sample size <i>n</i>. We show that a vanishingly small random perturbation of the likelihood yields exact polylogarithmic sparsity. The resulting randomly reweighted NPMLE maximizes a weighted likelihood whose independent weights, taken to be Gamma in our analysis, concentrate around one as <i>n</i> grows. With high probability, it is unique, has <i>O</i>{(log <i>n</i> / log log <i>n</i>)<sup><i>d</i></sup> + log <i>n</i>} atoms in dimension <i>d</i>, nearly maximizes the ordinary likelihood, and estimates the mixture density at a Hellinger rate that is parametric up to logarithmic factors. This sparsity holds for the estimator itself, not for an approximation of it, and requires no support penalty. The proof rests on an effective-dimension principle for positive kernel mixtures: low-dimensional variation of the fitted values controls the support of every extreme point of the set of maximizers. Numerical illustrations verify that the reweighted NPMLE has Hellinger risk and support size comparable to those of the ordinary NPMLE.</div></details><a class="paper-resource btn-arxiv" href="https://arxiv.org/abs/2610.01088" target="_blank" rel="noopener noreferrer">arXiv</a><a class="paper-resource btn-code" href="https://github.com/hanshengjiang/reweighted-npmle-lean" target="_blank" rel="noopener noreferrer">Code</a><a class="paper-resource btn-pdf" href="files/papers/polylogarithmic-sparsity-npmle.pdf" target="_blank" rel="noopener noreferrer">PDF</a></div>
+<div class="paper-tools"><details class="paper-abstract" id="reweighted_npmle"><summary>Abstract<span class="visually-hidden">: Polylogarithmic Sparsity of Randomly Reweighted NPMLEs for Gaussian Mixtures</span></summary><div class="abstract-text">The nonparametric maximum likelihood estimator (NPMLE) of a Gaussian location mixture maximizes the likelihood over the infinite-dimensional space of mixing distributions. The maximizing mixing distribution can be nonunique, and the classical bound on its number of atoms grows linearly with the sample size <i>n</i>. We show that a vanishingly small random perturbation of the likelihood yields exact polylogarithmic sparsity. The resulting randomly reweighted NPMLE maximizes a weighted likelihood whose independent weights, taken to be Gamma in our analysis, concentrate around one as <i>n</i> grows. With high probability, it is unique, has <i>O</i>{(log <i>n</i> / log log <i>n</i>)<sup><i>d</i></sup> + log <i>n</i>} atoms in dimension <i>d</i>, nearly maximizes the ordinary likelihood, and estimates the mixture density at a Hellinger rate that is parametric up to logarithmic factors. This sparsity holds for the estimator itself, not for an approximation of it, and requires no support penalty. The proof rests on an effective-dimension principle for positive kernel mixtures: low-dimensional variation of the fitted values controls the support of every extreme point of the set of maximizers. Numerical illustrations verify that the reweighted NPMLE has Hellinger risk and support size comparable to those of the ordinary NPMLE.</div></details><a class="paper-resource btn-arxiv" href="https://arxiv.org/abs/2610.01088" target="_blank" rel="noopener noreferrer">arXiv</a><a class="paper-resource btn-code btn-lean" href="https://github.com/hanshengjiang/reweighted-npmle-lean" target="_blank" rel="noopener noreferrer">LEAN</a><a class="paper-resource btn-pdf" href="files/papers/polylogarithmic-sparsity-npmle.pdf" target="_blank" rel="noopener noreferrer">PDF</a></div>
 
 </li></ol></section>
 <section class="paper-group" aria-labelledby="conference-proceedings"><h3 id="conference-proceedings">Peer-Reviewed Conference Proceedings</h3><p class="category-note">Note: Conference papers that are superseded by their journal versions are not listed below</p><ol class="paper-list" role="list"><li class="paper">
@@ -436,7 +437,7 @@
         <span class="recognition-year">2026–2027</span>
         <div class="recognition-content">
           <div class="recognition-title">INFORMS Transportation Science and Logistics (TSL) Society Cross-Regional Grant</div>
-          <div class="recognition-detail"><span class="recognition-detail-label">Role:</span> Co-PI</div>
+          <!-- <div class="recognition-detail"><span class="recognition-detail-label">Role:</span> Co-PI</div> -->
           <div class="recognition-detail"><span class="recognition-detail-label">Project:</span> <span class="recognition-project">A Trustworthy, Transferable LLM-Assisted Framework for Cross-City Travel Mode Choice</span></div>
         </div>
       </li>
@@ -444,7 +445,7 @@
         <span class="recognition-year">2026–2027</span>
         <div class="recognition-content">
           <div class="recognition-title">UofT-CUHK Joint Research Fund</div>
-          <div class="recognition-detail"><span class="recognition-detail-label">Role:</span> Co-PI</div>
+          <!-- <div class="recognition-detail"><span class="recognition-detail-label">Role:</span> Co-PI</div> -->
           <div class="recognition-detail"><span class="recognition-detail-label">Project:</span> <span class="recognition-project">Equitable Design for Urban Data Centres and Host Community Co-Development</span></div>
         </div>
       </li>
@@ -452,7 +453,7 @@
         <span class="recognition-year">2026–2028</span>
         <div class="recognition-content">
           <div class="recognition-title">Connaught New Researcher Award</div>
-          <div class="recognition-detail"><span class="recognition-detail-label">Role:</span> Sole PI</div>
+          <!-- <div class="recognition-detail"><span class="recognition-detail-label">Role:</span> Sole PI</div> -->
           <div class="recognition-detail"><span class="recognition-detail-label">Project:</span> <span class="recognition-project">AI Agents in Markets and Operations: Modeling, Measurement, and Policy Design</span></div>
         </div>
       </li>
@@ -460,7 +461,7 @@
         <time class="recognition-year" datetime="2025">2025</time>
         <div class="recognition-content">
           <div class="recognition-title">Rotman Management Data and Analytics Lab (MDAL) Grant</div>
-          <div class="recognition-detail"><span class="recognition-detail-label">Role:</span> Faculty co-applicant</div>
+          <!-- <div class="recognition-detail"><span class="recognition-detail-label">Role:</span> Faculty co-applicant</div> -->
           <div class="recognition-detail"><span class="recognition-detail-label">Project:</span> <span class="recognition-project">Sustainable Urban Planning via Foot-Traffic Analytics</span></div>
         </div>
       </li>
@@ -468,7 +469,7 @@
         <span class="recognition-year">2024–2029</span>
         <div class="recognition-content">
           <div class="recognition-title">Natural Sciences and Engineering Research Council of Canada (NSERC) Discovery Grant</div>
-          <div class="recognition-detail"><span class="recognition-detail-label">Role:</span> Sole PI</div>
+          <!-- <div class="recognition-detail"><span class="recognition-detail-label">Role:</span> Sole PI</div> -->
           <div class="recognition-detail"><span class="recognition-detail-label">Project:</span> <span class="recognition-project">Digital Platform Transformation: Bridging Behavioural Insights with Data-Driven Operations</span></div>
         </div>
       </li>
@@ -482,7 +483,7 @@
         <span class="recognition-year">2024–2029</span>
         <div class="recognition-content">
           <div class="recognition-title">CANSSI Ontario Multidisciplinary Doctoral (Mdoc) Training Program</div>
-          <div class="recognition-detail"><span class="recognition-detail-label">Role:</span> Co-PI</div>
+          <!-- <div class="recognition-detail"><span class="recognition-detail-label">Role:</span> Co-PI</div> -->
           <div class="recognition-detail">Support for one PhD trainee</div>
         </div>
       </li>
