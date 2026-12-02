@@ -228,8 +228,9 @@
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('wheel', resumeScrollTracking, { passive: true });
   window.addEventListener('touchmove', resumeScrollTracking, { passive: true });
-  document.addEventListener('pointerdown', () => {
+  document.addEventListener('pointerdown', (event) => {
     if (!navigationReached) resumeScrollTracking();
+    if (header.classList.contains('is-menu-open') && !header.contains(event.target)) setMenuOpen(false);
   }, { passive: true });
   window.addEventListener('resize', scheduleUpdate, { passive: true });
   window.addEventListener('hashchange', restoreFragment);
@@ -257,6 +258,7 @@
   if (newsList) {
     const newsSection = newsWindow.closest('#news');
     const newsShell = newsWindow.parentElement;
+    let newsTouchHeld = false;
 
     function syncNewsScrollbar() {
       const height = newsWindow.clientHeight;
@@ -269,6 +271,7 @@
 
     function setNewsActive(active) {
       newsSection.classList.toggle('is-scroll-active', active);
+      if (!active) endNewsTouch();
       syncNewsScrollbar();
     }
 
@@ -298,7 +301,23 @@
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') setNewsActive(false);
     });
-    newsWindow.addEventListener('scroll', syncNewsScrollbar, { passive: true });
+    // Keep native touch scrolling; only mirror its state in the visible indicator.
+    newsWindow.addEventListener('touchstart', (event) => {
+      newsSection.classList.remove('is-touch-scrolling');
+      newsTouchHeld = event.touches.length === 1;
+    }, { passive: true });
+    function endNewsTouch() {
+      newsTouchHeld = false;
+      newsSection.classList.remove('is-touch-scrolling');
+    }
+    newsWindow.addEventListener('touchend', endNewsTouch, { passive: true });
+    newsWindow.addEventListener('touchcancel', endNewsTouch, { passive: true });
+    newsWindow.addEventListener('scroll', () => {
+      syncNewsScrollbar();
+      if (newsTouchHeld && newsSection.classList.contains('is-scroll-active')) {
+        newsSection.classList.add('is-touch-scrolling');
+      }
+    }, { passive: true });
     sizeNewsWindow();
     if ('ResizeObserver' in window) {
       const newsResizeObserver = new ResizeObserver(sizeNewsWindow);
