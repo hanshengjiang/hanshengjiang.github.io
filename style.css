@@ -276,7 +276,7 @@ summary::marker { font-size: .75em; }
   .content-section { padding: 20px 0; }
   .news-list > li { grid-template-columns: 60px minmax(0, 1fr); gap: 8px; padding: 5px 0; }
   .paper-tools { gap: 6px; }
-  .paper-resource, .paper-abstract > summary { min-width: 44px; min-height: 44px; padding: .3rem .65rem; font-size: 14px; }
+  .paper-resource, .paper-abstract > summary { min-width: 44px; min-height: 30px; padding: .15rem .65rem; font-size: 14px; }
   .abstract-text { padding: 12px; }
 }
 @media (max-width: 575.98px) {
@@ -289,7 +289,7 @@ summary::marker { font-size: .75em; }
 }
 @media screen and (hover: none), screen and (pointer: coarse) {
   .paper-tools { gap: 6px; }
-  .paper-resource, .paper-abstract > summary { min-width: 44px; min-height: 44px; padding: .3rem .65rem; font-size: 14px; }
+  .paper-resource, .paper-abstract > summary { min-width: 44px; min-height: 30px; padding: .15rem .65rem; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
