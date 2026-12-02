@@ -251,7 +251,7 @@
     scheduleUpdate();
   });
 
-  // Match the news window to four rows; CSS caps its height on small screens.
+  // Include the heading and the requested rows; CSS caps small screens.
   const newsWindow = document.querySelector('.news-window');
   const newsList = newsWindow && newsWindow.querySelector('.news-list');
   if (newsList) {
@@ -277,7 +277,7 @@
       const visibleRows = Number(newsWindow.dataset.visibleRows) || 4;
       const last = items[Math.min(visibleRows, items.length) - 1];
       if (!last) return;
-      const height = Math.ceil(last.getBoundingClientRect().bottom - newsList.getBoundingClientRect().top);
+      const height = Math.ceil(last.getBoundingClientRect().bottom - newsWindow.getBoundingClientRect().top + newsWindow.scrollTop);
       newsWindow.style.setProperty('--news-window-height', `${height}px`);
       syncNewsScrollbar();
     }
