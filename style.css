@@ -183,6 +183,14 @@ summary::marker { font-size: .75em; }
 .service-section > h3 { margin-bottom: 8px; }
 .academic-service-list > li + li { margin-top: 20px; }
 .service-heading { margin-bottom: 6px; }
+.service-disclosure > summary { display: flex; align-items: center; gap: .6rem; color: var(--muted); line-height: 1.45; list-style: none; }
+.service-disclosure > summary::-webkit-details-marker { display: none; }
+.service-disclosure > summary::before { content: ""; flex: 0 0 .42em; width: .42em; height: .42em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); }
+.service-disclosure[open] > summary::before { transform: rotate(45deg); }
+.service-disclosure > summary .service-heading { margin: 0; color: var(--ink); }
+.service-disclosure > summary:is(:hover, :focus-visible), .service-disclosure > summary:is(:hover, :focus-visible) .service-heading { color: var(--copper-dark); }
+.service-disclosure[open] > summary { margin-bottom: 6px; }
+.service-disclosure > ul { padding-left: calc(.42em + .6rem); }
 .academic-service-list ul { font-size: 18px; font-weight: 400; line-height: 1.55; color: var(--ink); }
 .academic-service-list ul > li + li { margin-top: 3px; }
 
@@ -197,7 +205,7 @@ summary::marker { font-size: .75em; }
 /* Experience uses the same heading and metadata scales as teaching. */
 .experience-list { display: grid; gap: 24px; }
 .experience-entry h3 { margin-bottom: 6px; }
-.experience-team { margin: 0 0 6px; color: var(--ink); }
+.experience-team { margin: 0 0 6px; color: var(--muted); }
 .experience-roles { display: grid; gap: 3px; }
 .experience-roles > li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6em; margin: 0; }
 /* Recognition follows the same open list rhythm as publications, without row rules. */
@@ -208,7 +216,7 @@ summary::marker { font-size: .75em; }
 .recognition-title { color: var(--ink); font-size: 18px; font-weight: 400; line-height: 1.45; }
 .recognition-detail { margin-top: .08rem; color: var(--muted); font-size: 16px; font-weight: 400; line-height: 1.48; }
 .recognition-detail-label { font-weight: 500; }
-.recognition-detail a { color: var(--teal-dark); font-weight: 500; }
+.recognition-detail a { color: var(--teal-dark); font-weight: inherit; }
 .recognition-detail a:hover, .recognition-detail a:focus { color: var(--copper-dark); }
 .recognition-work, .recognition-project { font-style: italic; }
 .recognition-detail a.recognition-work { font-weight: 400; }
