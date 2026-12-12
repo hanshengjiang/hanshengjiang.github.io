@@ -183,7 +183,7 @@ summary::marker { font-size: .75em; }
 .service-section > h3 { margin-bottom: 8px; }
 .academic-service-list > li + li { margin-top: 20px; }
 .service-heading { margin-bottom: 6px; }
-.service-disclosure > summary { display: flex; align-items: center; gap: .6rem; color: var(--muted); line-height: 1.45; list-style: none; }
+.service-disclosure > summary { display: flex; align-items: center; gap: .6rem; color: var(--teal); line-height: 1.45; list-style: none; }
 .service-disclosure > summary::-webkit-details-marker { display: none; }
 .service-disclosure > summary::before { content: ""; flex: 0 0 .42em; width: .42em; height: .42em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); }
 .service-disclosure[open] > summary::before { transform: rotate(45deg); }
