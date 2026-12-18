@@ -92,7 +92,8 @@
 <ul class="news-list" role="list"><li>
             <time class="news-date" datetime="2026-12">12/2026</time>
             <span class="lead">
-            Paper <a href="https://arxiv.org/abs/2611.11973" target="_blank" rel="noopener noreferrer">Conformal Regret Calibration for Robust Contextual Linear Optimization</a> accepted to <a href="https://aaai.org/conference/aaai/aaai-27/" target="_blank" rel="noopener noreferrer">AAAI 2027</a> (acceptance rate 13.2%).
+            <a href="https://arxiv.org/abs/2611.11973" target="_blank" rel="noopener noreferrer">Conformal Regret Calibration for Robust Contextual Linear Optimization</a> was accepted to <a href="https://aaai.org/conference/aaai/aaai-27/" target="_blank" rel="noopener noreferrer">AAAI 2027</a>.
+            <a href="https://openreview.net/forum?id=oPUbH8HOri" target="_blank" rel="noopener noreferrer">Reflected Fenchel–Young Conformal Calibration</a> was accepted to <a href="https://iclr.cc/Conferences/2027" target="_blank" rel="noopener noreferrer">ICLR 2027</a>.
             </span>
         </li>
 <li>
@@ -379,6 +380,33 @@
 
 </li></ol></section>
 <section class="paper-group" aria-labelledby="conference-proceedings"><h3 id="conference-proceedings">Peer-Reviewed Conference Proceedings</h3><p class="category-note">Note: Conference papers that are superseded by their journal versions are not listed below</p><ol class="paper-list" role="list"><li class="paper">
+<h4 class="paper-title"><a href="files/papers/reflected-fenchel-young-conformal-calibration.pdf" target="_blank" class="paper-title-link" rel="noopener noreferrer">
+      Reflected Fenchel–Young Conformal Calibration for Decision-Aware Contextual Robust Optimization</a></h4>
+<p class="paper-authors">Lingjie Zhao<sup title="Student or postdoc co-author">†</sup>, Hansheng Jiang, <a href="https://wei-qi-home.github.io/" target="_blank" rel="noopener noreferrer">Wei Qi</a></p>
+<p class="paper-outlet outlet-italic">International Conference on Learning Representations (ICLR), 2027</p>
+
+<div class="paper-tools">
+<details class="paper-abstract" id="fenchel_young"><summary>Abstract<span class="visually-hidden">: Reflected Fenchel–Young Conformal Calibration for Decision-Aware Contextual Robust Optimization</span></summary>
+<div class="abstract-text">Conformal prediction is commonly used to construct uncertainty sets for contextual robust optimization. However, residual-based calibration can enlarge these sets in response to prediction errors that do not affect the optimal decision, inducing unnecessary conservatism. This motivates calibrating the regret of the nominal decision directly. However, we show that, under regularity conditions, minimizing worst-case regret over the resulting regret set uniquely recovers the nominal decision, so robust optimization leaves the decision unchanged. We address this limitation using reflected Fenchel–Young (FY) conformal scores for convex optimization with linear objective uncertainty. The score provides a richer characterization of decision performance, admitting an exact decomposition into nominal regret, the suboptimality of the hindsight optimizer under the prediction, and a reflected stability gap. Split conformal calibration gives finite-sample marginal guarantees. We further characterize when the calibrated set improves worst-case regret and develop a master–pricing algorithm with optimality certificates. Experiments confirm the predicted self-centering phenomenon and show that reflected FY refinement improves decision quality over residual-based robust baselines in portfolio and real-data solar-grid allocation problems.</div></details>
+<a class="paper-resource btn-pdf" href="files/papers/reflected-fenchel-young-conformal-calibration.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+</div>
+
+</li>
+<li class="paper">
+<h4 class="paper-title"><a href="files/papers/conformal-regret-calibration.pdf" target="_blank" class="paper-title-link" rel="noopener noreferrer">
+      Beyond Prediction Residuals: Conformal Regret Calibration for Robust Contextual Linear Optimization</a></h4>
+<p class="paper-authors">Lingjie Zhao<sup title="Student or postdoc co-author">†</sup>, Hansheng Jiang, <a href="https://wei-qi-home.github.io/" target="_blank" rel="noopener noreferrer">Wei Qi</a></p>
+<p class="paper-outlet outlet-italic">AAAI Conference on Artificial Intelligence (AAAI), 2027</p>
+
+<div class="paper-tools">
+<details class="paper-abstract" id="conformal_regret"><summary>Abstract<span class="visually-hidden">: Beyond Prediction Residuals: Conformal Regret Calibration for Robust Contextual Linear Optimization</span></summary>
+<div class="abstract-text">Predict-then-optimize systems convert contextual forecasts into decisions, yet conformal robust optimization typically calibrates prediction residuals rather than downstream loss. For linear optimization, this parameter-space geometry can be badly misaligned with decision risk: large objective perturbations may preserve the optimizer, while small boundary-crossing perturbations may cause substantial regret. We introduce <em>Conformal Regret Sets</em>, a post-hoc, model-agnostic framework that conformalizes an optimization-derived regret surrogate and uses its calibrated level set for minimax-regret refinement. We first show that directly conformalizing exact regret, although sufficient to certify the nominal predict-then-optimize decision, yields a degenerate robust problem: absent an exogenous bounded support, every alternative decision has unbounded worst-case regret. We therefore use SPO+, a pointwise upper bound on exact regret, as the conformal score, obtaining distribution-free finite-sample marginal regret guarantees under exchangeability. For contextual linear programs, the resulting set decomposes into polyhedral pieces aligned with the normal fan of the feasible polytope. A vertex is active if and only if its predicted suboptimality gap is at most half the calibrated threshold η, enabling local, output-sensitive generation of all relevant pieces. Moreover, if Γ is the predicted gap to the closest competing vertex, the nominal and refined decisions admit the sharper worst-case-regret certificate (η − 2Γ)<sub>+</sub>, with an exact early exit when η ≤ 2Γ. Experiments on contextual fractional knapsack validate the geometry and certificates: continuous refinement reduces the 0.95-quantile and CVaR<sub>0.95</sub> of regret by 9.1% and 13.1%, while vertex-restricted refinement changes only 10.0% of decisions.</div></details>
+<a class="paper-resource btn-arxiv" href="https://arxiv.org/abs/2611.11973" target="_blank" rel="noopener noreferrer">arXiv</a>
+<a class="paper-resource btn-pdf" href="files/papers/conformal-regret-calibration.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+</div>
+
+</li>
+<li class="paper">
 <h4 class="paper-title"><a href="files/papers/continuous-state-mdp-network-inventory.pdf" target="_blank" class="paper-title-link" rel="noopener noreferrer"> Learning in Continuous State-Space MDPs for Network Inventory Management
           </a></h4>
 <p class="paper-authors">Hansheng Jiang, Shunan Jiang, <a href="https://zj-maxshen.github.io/" target="_blank" rel="noopener noreferrer">ZJ Max Shen</a></p>
