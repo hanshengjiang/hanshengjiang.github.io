@@ -236,11 +236,11 @@ summary::marker { font-size: .75em; }
 .site-footer small, .site-footer a { font-size: .85rem; color: var(--muted); }
 .site-footer a:hover { color: var(--copper-dark); }
 
-/* Keep the contact links together at the bottom when News wraps. */
+/* Align the column bottoms without stretching News to match the contact links. */
 @media screen and (min-width: 761px) {
-  .profile, .intro { display: grid; grid-row: 1 / span 2; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); align-self: stretch; }
-  .welcome-news { display: grid; margin-top: 0; }
-  .profile-contact { align-self: end; margin-top: 0; padding-top: calc(var(--news-panel-padding) + 1px); }
+  .profile, .intro { display: grid; grid-template-rows: 1fr auto; grid-template-columns: minmax(0, 1fr); row-gap: inherit; align-self: stretch; }
+  .profile-portrait { margin-block: 12px 18px; }
+  .profile-contact, .welcome-news { margin-top: 0; }
   .profile-contact h2 { line-height: 1.35; margin-bottom: 4px; }
 }
 

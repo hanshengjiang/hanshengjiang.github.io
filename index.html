@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css" integrity="sha256-h20CPZ0QyXlBuAw7A+KluUYx/3pK+c7lYEpqLTlxjYQ=" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons/css/academicons.min.css"><link rel="stylesheet" href="style.css?v=20261223-contact-spacing">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons/css/academicons.min.css"><link rel="stylesheet" href="style.css?v=20261223-profile-news">
   <script src="site.js?v=20261202-touch-news" defer></script>
   <script src="analytics.js?v=20261108-section-tracking" defer></script>
   <title>Hansheng Jiang</title>
@@ -400,8 +400,10 @@
 <h4 class="paper-title"><a href="files/papers/conformal-regret-calibration.pdf" target="_blank" class="paper-title-link" rel="noopener noreferrer">
       Beyond Prediction Residuals: Conformal Regret Calibration for Robust Contextual Linear Optimization</a></h4>
 <p class="paper-authors">Lingjie Zhao<sup title="Student or postdoc co-author">†</sup>, Hansheng Jiang, <a href="https://wei-qi-home.github.io/" target="_blank" rel="noopener noreferrer">Wei Qi</a></p>
-<p class="paper-outlet outlet-italic">AAAI Conference on Artificial Intelligence (AAAI), 2027 (oral presentation)</p>
-
+<p class="paper-outlet outlet-italic">AAAI Conference on Artificial Intelligence (AAAI), 2027</p>
+<ul class="paper-notes" role="list">
+<li class="paper-note">Accepted for oral presentation (&lt;5% acceptance rate)</li>
+</ul>
 <div class="paper-tools">
 <details class="paper-abstract" id="conformal_regret"><summary>Abstract<span class="visually-hidden">: Beyond Prediction Residuals: Conformal Regret Calibration for Robust Contextual Linear Optimization</span></summary>
 <div class="abstract-text">Predict-then-optimize systems convert contextual forecasts into decisions, yet conformal robust optimization typically calibrates prediction residuals rather than downstream loss. For linear optimization, this parameter-space geometry can be badly misaligned with decision risk: large objective perturbations may preserve the optimizer, while small boundary-crossing perturbations may cause substantial regret. We introduce <em>Conformal Regret Sets</em>, a post-hoc, model-agnostic framework that conformalizes an optimization-derived regret surrogate and uses its calibrated level set for minimax-regret refinement. We first show that directly conformalizing exact regret, although sufficient to certify the nominal predict-then-optimize decision, yields a degenerate robust problem: absent an exogenous bounded support, every alternative decision has unbounded worst-case regret. We therefore use SPO+, a pointwise upper bound on exact regret, as the conformal score, obtaining distribution-free finite-sample marginal regret guarantees under exchangeability. For contextual linear programs, the resulting set decomposes into polyhedral pieces aligned with the normal fan of the feasible polytope. A vertex is active if and only if its predicted suboptimality gap is at most half the calibrated threshold η, enabling local, output-sensitive generation of all relevant pieces. Moreover, if Γ is the predicted gap to the closest competing vertex, the nominal and refined decisions admit the sharper worst-case-regret certificate (η − 2Γ)<sub>+</sub>, with an exact early exit when η ≤ 2Γ. Experiments on contextual fractional knapsack validate the geometry and certificates: continuous refinement reduces the 0.95-quantile and CVaR<sub>0.95</sub> of regret by 9.1% and 13.1%, while vertex-restricted refinement changes only 10.0% of decisions.</div></details>
