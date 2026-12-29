@@ -2,6 +2,99 @@
 (() => {
   'use strict';
 
+  // Keep a direct MP3 link when inline playback is unavailable.
+  const pronunciation = document.querySelector('a.profile-pronunciation-link');
+  const guide = document.getElementById('name-guide');
+  if (pronunciation && guide && window.Audio) {
+    const controls = pronunciation.parentElement;
+    const contact = document.getElementById('contact');
+    const syllables = [...guide.querySelectorAll('[data-start]')];
+    const clip = new Audio();
+    clip.preload = 'none';
+    clip.src = pronunciation.href;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = pronunciation.className;
+    button.setAttribute('aria-description', pronunciation.getAttribute('aria-description'));
+    button.setAttribute('aria-controls', guide.id);
+    button.setAttribute('aria-expanded', 'false');
+    button.append(...pronunciation.childNodes);
+
+    // Use the Chinese name's line when the guide would cover Contact or run off-screen.
+    function fitGuide() {
+      if (guide.hidden || !contact) return;
+      guide.classList.remove('is-compact');
+      const availableBottom = Math.min(contact.getBoundingClientRect().top, window.innerHeight);
+      if (guide.getBoundingClientRect().bottom + 6 > availableBottom) {
+        guide.classList.add('is-compact');
+      }
+    }
+    window.addEventListener('resize', fitGuide);
+
+    let closeTimer;
+    function showGuide(open) {
+      clearTimeout(closeTimer);
+      guide.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      if (open) fitGuide();
+      else clip.pause();
+    }
+
+    function closeAfter(delay) {
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => showGuide(false), delay);
+    }
+
+    // Use the audio clock so restarts, buffering and the pause after Jiāng stay in sync.
+    let frame;
+    let current;
+    function syncSyllable() {
+      cancelAnimationFrame(frame);
+      const playing = !clip.paused && !clip.ended && !clip.error;
+      const time = clip.currentTime;
+      const next = playing
+        ? syllables.find(({ dataset }) => time >= dataset.start && time < dataset.end)
+        : undefined;
+      if (current !== next) {
+        current?.removeAttribute('aria-current');
+        current = next;
+        if (current) current.setAttribute('aria-current', 'true');
+      }
+      button.classList.toggle('is-playing', playing);
+      if (playing) frame = requestAnimationFrame(syncSyllable);
+    }
+    for (const event of ['playing', 'pause', 'ended', 'error']) clip.addEventListener(event, syncSyllable);
+    clip.addEventListener('ended', () => {
+      if (clip.ended && !guide.hidden) closeAfter(1500);
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!guide.hidden && !controls.contains(event.target)) showGuide(false);
+    });
+    document.addEventListener('focusin', (event) => {
+      if (!guide.hidden && !controls.contains(event.target) && event.target.matches(':focus-visible')) showGuide(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !guide.hidden) showGuide(false);
+    });
+    button.addEventListener('click', async () => {
+      showGuide(true);
+      try {
+        clip.currentTime = 0;
+        await clip.play();
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+        pronunciation.textContent = 'Jiāng Hànshēng (MP3)';
+        pronunciation.removeAttribute('aria-description');
+        const restoreFocus = document.activeElement === button;
+        button.replaceWith(pronunciation);
+        if (restoreFocus) pronunciation.focus({ preventScroll: true });
+        if (!guide.hidden) closeAfter(5000);
+      }
+    });
+    pronunciation.replaceWith(button);
+  }
+
   // Upgrade inline names into buttons; without JavaScript, the photos stay visible.
   for (const label of document.querySelectorAll('[data-disclosure-target]')) {
     const figure = document.getElementById(label.dataset.disclosureTarget);
